@@ -4,8 +4,11 @@ import { expect, it } from "vitest";
 import { z } from "zod";
 
 const StarWarsPerson = z.object({
-  name: z.string(),
-});
+  name: z.string()
+}).transform((person)=>({
+  ...person,
+   nameAsArray:person.name.split(" ")
+}))
 //^ 🕵️‍♂️
 
 const StarWarsPeopleResults = z.object({

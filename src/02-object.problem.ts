@@ -3,7 +3,10 @@
 import { expect, it } from "vitest";
 import { z } from "zod";
 
-const PersonResult = z.unknown();
+const PersonResult = z.object({
+  name:z.string(),
+  eye_color:z.string()
+});
 //                   ^ 🕵️‍♂️
 
 export const fetchStarWarsPersonName = async (id: string) => {
@@ -12,6 +15,8 @@ export const fetchStarWarsPersonName = async (id: string) => {
   ).then((res) => res.json());
 
   const parsedData = PersonResult.parse(data);
+  // console.log(data)
+  // console.log(parsedData) // zod strip out all other data you don't need. 
 
   return parsedData.name;
 };
